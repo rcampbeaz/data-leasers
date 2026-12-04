@@ -1,5 +1,18 @@
-/* DataLeasers brand tokens. Shared by the website and the CRM. */
+/* DataLeasers brand tokens.
+   Quantum Family identity: DataLeasers Violet on the family's midnight navy,
+   Montserrat display type and Inter text. Source of truth for these values:
+   rcampbeaz/quantum-business-partners brand-assets/companies/dataleasers/
+   brand-colors.css. The CRM keeps its own copy in crm/app/globals.css and is
+   not restyled by changes here. */
 :root {
+  /* Quantum Family tokens */
+  --brand-primary: #AB55F7;   /* DataLeasers Violet */
+  --brand-secondary: #7B2FE4; /* Deep Violet */
+  --quantum-midnight: #0A1B3D;
+  --quantum-deep: #030B1A;
+  --quantum-silver: #C9D6E6;
+  --quantum-white: #FFFFFF;
+
   /* Dark by design: the site is read on gunmetal, not paper. A bright blue is
      the only accent, because saturated colour gains apparent brightness on a
      dark surface and a second hue starts to hum. Elevation is lightness (each
@@ -7,27 +20,27 @@
   color-scheme: dark;
 
   /* Surfaces, darkest to lightest */
-  --dl-gunmetal-deep: #12171C;  /* page bands, footer */
-  --dl-gunmetal: #1B2128;       /* page */
-  --dl-panel: #232A33;          /* cards, inputs */
-  --dl-panel-raised: #2A323C;   /* hover, raised rows */
-  --dl-line: #333C47;
-  --dl-line-strong: #46515F;
+  --dl-gunmetal-deep: var(--quantum-deep);  /* page bands, footer */
+  --dl-gunmetal: var(--quantum-midnight);   /* page */
+  --dl-panel: #11264D;          /* cards, inputs: one step lighter than midnight */
+  --dl-panel-raised: #16305C;   /* hover, raised rows */
+  --dl-line: #1F3A66;
+  --dl-line-strong: #2E4C7E;
 
   /* Text, three tiers */
   --dl-text: #E8EDF3;
-  --dl-text-2: #B8C4D2;
+  --dl-text-2: var(--quantum-silver);
   --dl-text-muted: #96A4B4;
 
   /* One accent: electric blue. `lift` is the dark-surface text-safe tint,
      `deep` is the filled-button colour that carries white text. */
-  --dl-electric: #2F6BFF;
-  --dl-electric-lift: #7FB0FF;
-  --dl-electric-deep: #2563EB;
-  --dl-electric-ink: #9CC2FF;
+  --dl-electric: var(--brand-primary);
+  --dl-electric-lift: #C080F9;  /* violet lifted for small text on midnight (6.2:1) */
+  --dl-electric-deep: var(--brand-secondary);  /* filled buttons, white text 6.2:1 */
+  --dl-electric-ink: #C080F9;
 
   /* Legacy names resolve to the dark system so old markup keeps working */
-  --dl-navy-deep: #0D1116;
+  --dl-navy-deep: #020814;
   --dl-slate: var(--dl-text-2);
   --dl-paper: var(--dl-panel);
   --dl-border: var(--dl-line);
@@ -57,7 +70,9 @@
 
   /* Type: serif headlines for gravitas, a modern sans for everything else */
   --font-sans: "InterVar", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "Montserrat", "InterVar", "Inter", Arial, sans-serif;
+  /* Headlines that used the serif now use the family display face. */
+  --font-serif: var(--font-display);
   --text-xs: 13.5px;
   --text-sm: 15px;
   --text-base: 17px;

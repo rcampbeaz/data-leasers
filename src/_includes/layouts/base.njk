@@ -6,7 +6,7 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ canonical }}">
-<meta name="theme-color" content="#1B2128">
+<meta name="theme-color" content="#0A1B3D">
 {%- if noindex %}
 <meta name="robots" content="noindex, follow">
 {%- else %}
@@ -18,7 +18,11 @@
 {%- if analytics.bingVerification %}
 <meta name="msvalidate.01" content="{{ analytics.bingVerification }}">
 {%- endif %}
+<link rel="icon" href="favicon.ico?v={{ site.assetVersion }}" sizes="16x16 32x32 48x48">
 <link rel="icon" href="logo-icon.svg?v={{ site.assetVersion }}" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v={{ site.assetVersion }}">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v={{ site.assetVersion }}">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
@@ -29,14 +33,14 @@
 <meta property="og:image" content="{{ site.url }}/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DataLeasers — company data licensing for AI teams">
+<meta property="og:image:alt" content="DataLeasers logo: data and business intelligence, part of the Quantum family">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ ogTitle or title }}">
 <meta name="twitter:description" content="{{ description }}">
 <meta name="twitter:image" content="{{ site.url }}/og-card.png">
 
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="brand-tokens.{{ site.assetVersion }}.css">
 <link rel="stylesheet" href="site.{{ site.assetVersion }}.css">
 {% include "partials/schema.njk" %}

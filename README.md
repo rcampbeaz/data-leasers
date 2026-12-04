@@ -27,6 +27,10 @@ npm run dev        # local server with live reload at http://localhost:8080
 npm run check:links # after a build: every internal link resolves (CI runs this before uploading)
 ```
 
+## Brand
+
+The site uses the Quantum Family identity for DataLeasers: DataLeasers Violet `#AB55F7` / `#7B2FE4` on midnight navy `#0A1B3D`, the silver Quantum Q emblem, Montserrat headlines and Inter text. The values live once, in `src/assets/brand-tokens.css`; the master artwork is in `rcampbeaz/quantum-business-partners` under `brand-assets/companies/dataleasers/`. `logo.svg` (header) and `logo-reversed.svg` (footer, home hero) are the approved lockup with its text outlined so it renders the same everywhere. Background imagery (`hero-*.jpg`, `section-overview.jpg`) carries no text. The CRM keeps its own copy of the old tokens and is not restyled by these files.
+
 ## Common edits
 
 | Change | Edit |
