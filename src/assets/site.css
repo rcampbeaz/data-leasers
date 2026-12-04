@@ -329,7 +329,7 @@ section[id] { scroll-margin-top: 92px; }
 .refer-band { background: var(--dl-gunmetal-deep); color: var(--dl-dark-fg); position: relative; overflow: hidden; }
 .refer-band::before {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(560px 320px at 88% 20%, rgba(201, 162, 39, 0.20), transparent 70%);
+  background: radial-gradient(560px 320px at 88% 20%, rgba(171, 85, 247, 0.20), transparent 70%);
   pointer-events: none;
 }
 .refer-inner { position: relative; display: grid; gap: var(--space-8); }
@@ -825,7 +825,7 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
 .section.ink {
   background-color: var(--dl-gunmetal-deep);
   background-image: radial-gradient(760px 420px at 86% 4%, rgba(171, 85, 247, 0.18), transparent 68%),
-    radial-gradient(620px 420px at 4% 98%, rgba(201, 162, 39, 0.10), transparent 70%),
+    radial-gradient(620px 420px at 4% 98%, rgba(171, 85, 247, 0.10), transparent 70%),
     linear-gradient(168deg, #123A5C 0%, var(--dl-gunmetal-deep) 46%, var(--dl-navy-deep) 100%);
 }
 .section.ink::after {
@@ -839,7 +839,7 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
 .hero.ink, .hero-home {
   background-color: var(--dl-navy-deep);
   background-image: radial-gradient(720px 400px at 84% 8%, rgba(171, 85, 247, 0.20), transparent 68%),
-    radial-gradient(560px 420px at 2% 94%, rgba(201, 162, 39, 0.10), transparent 70%),
+    radial-gradient(560px 420px at 2% 94%, rgba(171, 85, 247, 0.10), transparent 70%),
     linear-gradient(160deg, #123A5C 0%, var(--dl-gunmetal-deep) 55%, var(--dl-navy-deep) 100%);
 }
 .hero.ink::before, .hero-home::before {
@@ -856,7 +856,7 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
   overflow: hidden;
   background-color: var(--dl-navy-deep);
   background-image: radial-gradient(900px 460px at 50% -18%, rgba(171, 85, 247, 0.30), transparent 62%),
-    radial-gradient(620px 320px at 92% 112%, rgba(201, 162, 39, 0.14), transparent 70%),
+    radial-gradient(620px 320px at 92% 112%, rgba(171, 85, 247, 0.14), transparent 70%),
     linear-gradient(180deg, #12395B 0%, var(--dl-navy-deep) 100%);
 }
 .cta-band::before {
@@ -876,7 +876,7 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
 /* ---------- Referral band ---------- */
 .refer-band {
   background-color: var(--dl-gunmetal-deep);
-  background-image: radial-gradient(560px 320px at 88% 18%, rgba(201, 162, 39, 0.24), transparent 70%),
+  background-image: radial-gradient(560px 320px at 88% 18%, rgba(171, 85, 247, 0.24), transparent 70%),
     radial-gradient(520px 320px at 4% 92%, rgba(171, 85, 247, 0.16), transparent 70%),
     linear-gradient(165deg, #123A5C 0%, var(--dl-navy-deep) 100%);
 }
@@ -891,7 +891,7 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
   position: relative;
   background-color: var(--dl-gunmetal);
   background-image: radial-gradient(700px 240px at 20% -40%, rgba(171, 85, 247, 0.14), transparent 70%),
-    linear-gradient(180deg, #1B2128 0%, var(--dl-panel) 100%);
+    linear-gradient(180deg, var(--dl-gunmetal-deep) 0%, var(--dl-panel) 100%);
 }
 .trust-item svg { filter: drop-shadow(0 2px 6px rgba(125, 46, 62, 0.28)); }
 
@@ -1143,6 +1143,9 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
   .sys-list[aria-hidden="true"] { display: none; }
   .systems .sys-list { flex-wrap: wrap; padding-right: 0; }
   .systems-marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  /* Without the scrolling animation the chips wrap as a static list, so they
+     need the page gutter instead of running into the viewport edge. */
+  .systems .sys-list:not([aria-hidden="true"]) { box-sizing: border-box; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-6); }
 }
 
 /* ---------- Related guide link ---------- */
@@ -1189,9 +1192,12 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
    #5F809B still reads as steel rather than navy, and the white chips clear 4:1
    against it. */
 .section.ink .systems {
-  background: linear-gradient(180deg, #87A5BD 0%, #5F809B 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 0;
+  /* Quantum Family: the band is a raised panel on the midnight section. The
+     steel gradient was left over from the earlier light theme and read as an
+     off-brand pale strip across the navy page. */
+  background: linear-gradient(180deg, var(--dl-panel-raised) 0%, var(--dl-panel) 100%);
+  border-top: 1px solid var(--dl-line-strong);
+  border-bottom: 1px solid var(--dl-line);
   box-shadow: none;
 }
 
@@ -1234,7 +1240,7 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
 .section.ink .systems .sys-item { display: inline-flex; align-items: center; gap: 7px; }
 /* 50% navy on the sand band measured about 2.9:1, too faint to read; 72% keeps
    it quiet but legible. */
-.section.ink .systems .sys-or { margin: 0 6px; color: rgba(15, 42, 71, 0.90); }
+.section.ink .systems .sys-or { margin: 0 6px; color: var(--dl-text-muted); }
 
 /* ---------- Quick check: a cool band between the cream strip and the navy ----------
    The section after this one is the navy "what you can sell" band, so this is a
@@ -1295,10 +1301,12 @@ a:not(.btn):not(.tile):hover { text-decoration-thickness: 2px; }
    other, which read as one long pale block. Sand also picks up the tan band used
    for the systems marquee, so it belongs to the page rather than being a new tone. */
 .section.mist.record-band {
-  background-color: rgba(245, 183, 76, 0.14);
+  /* Quantum Family: the old warm-sand tint turned muddy brown on the dark page;
+     the band now stays in the midnight family with the violet glow. */
+  background-color: var(--dl-panel);
   background-image: radial-gradient(760px 340px at 92% -6%, rgba(171, 85, 247, 0.10), transparent 68%),
-    radial-gradient(rgba(15, 42, 71, 0.055) 1px, transparent 1px),
-    linear-gradient(180deg, var(--dl-panel) 0%, rgba(245, 183, 76, 0.14) 100%);
+    radial-gradient(rgba(201, 214, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, var(--dl-panel) 0%, var(--dl-gunmetal) 100%);
   background-size: auto, 22px 22px, auto;
 }
 /* The tiled grain reads as diagonal banding on a warm mid-tone, so this band
