@@ -89,7 +89,9 @@
   }
   document.addEventListener('submit', function (e) {
     var form = e.target;
-    if (!form || form.nodeName !== 'FORM' || form.dataset.sending) return;
+    /* A form that handles its own submit (the fit check on the home page)
+       never leaves the page, so it must not be left showing "Sending…". */
+    if (!form || form.nodeName !== 'FORM' || form.dataset.sending || e.defaultPrevented) return;
     form.dataset.sending = '1';
     setBusy(form, true);
   }, false);

@@ -42,7 +42,7 @@ inlineScript: |
           out.innerHTML = '<strong>You may fit the buyers&rsquo; criteria.</strong> The records worth reviewing first are the ones AI teams look for: customer conversations, support tickets, document and proposal history, and sales notes. The next step is a short call to confirm what you hold and whether it can be licensed.<div class="q-result-actions"><a class="btn" href="contact.html">Tell us about your data</a><a class="btn btn-ghost" href="#buyer-view">See what a buyer sees</a></div>';
         } else {
           out.className = 'q-result q-review';
-          out.innerHTML = '<strong>On these answers, a call would waste your time.</strong> The floors are published above and the buyer applies them as written, so there is nothing to negotiate on a call. The useful next step is a different one: if you work with a company that clears all four, <a href="refer.html">refer it to us</a> and we will take it from there.';
+          out.innerHTML = '<strong>On these answers, your company doesn&rsquo;t meet the buyer&rsquo;s published minimums yet.</strong> The buyer applies them as written, so a call wouldn&rsquo;t change the result, and we&rsquo;d rather tell you here. If an answer changes, for example as you grow or keep more years of records, check again. If you know a larger company, <a href="refer.html">our referral program</a> pays for introductions; its own minimums are on that page.';
         }
         out.setAttribute('tabindex', '-1');
         out.focus();
@@ -86,7 +86,7 @@ inlineScript: |
 
   <div class="wrap ticker-wrap">
     <div class="ticker reveal">
-      <div class="ticker-item"><span class="ticker-num">30+</span><span class="ticker-label">staff, or 10+ for professional firms and 6+ for law firms</span></div>
+      <div class="ticker-item"><span class="ticker-num">30+</span><span class="ticker-label">staff, or 10+ for accounting, finance or medical firms and 6+ for law firms</span></div>
       <div class="ticker-item"><span class="ticker-num">3+</span><span class="ticker-label">years of records still in your systems</span></div>
       <div class="ticker-item"><span class="ticker-num">5+</span><span class="ticker-label">systems holding the work</span></div>
       <div class="ticker-item"><span class="ticker-num">Half</span><span class="ticker-label">of staff in the U.S., Canada, the U.K. or Australia</span></div>
@@ -99,7 +99,7 @@ inlineScript: |
       <div class="section-head reveal">
         <p class="kicker">How much is your data worth?</p>
         <h2>You are paid for records you already have.</h2>
-        <p>Nothing is built, bought or shipped. The buyer licenses a copy of records your company made in the ordinary course of work, and pays your company for it. The program we introduce companies to publishes <strong>$100K&ndash;$5M</strong> for an operating archive, and that band is a ceiling rather than a forecast.</p>
+        <p>Nothing is built, bought or shipped. The buyer licenses a copy of records your company made in the ordinary course of work, and pays your company for it. The program we introduce companies to publishes <strong>$100K&ndash;$5M</strong> for an operating archive. That is the range the buyer sets before seeing anyone&rsquo;s records, not a forecast for yours: your own figure comes in writing after the review.</p>
       </div>
       <div class="checks reveal">
         <div>
@@ -115,7 +115,7 @@ inlineScript: |
         <div>
           <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="icons.svg#i-clock"/></svg></span>
           <h3>About three months to payment</h3>
-          <p>Paid about 60 days after signature, following 15&ndash;30 days of processing, on the buyer&rsquo;s published terms.</p>
+          <p>About three months from the first call to money in your account. Payment lands about 60 days after signature, following 15&ndash;30 days of processing, on the buyer&rsquo;s published terms.</p>
         </div>
       </div>
       <p class="reveal"><strong>Who signs what:</strong> we make the introduction and stay in the deal as the go-between, but the license is signed between your company and the data buyer. We are not the buyer, and not a party to that agreement.</p>
@@ -605,6 +605,17 @@ inlineScript: |
     </div>
   </section>
 
+  <section class="section" id="have-an-offer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Already have an offer?</p>
+        <h2>Get a second look before you sign.</h2>
+        <p>If an AI company or a data broker has already offered to license your records, we can look at the scope, term and price against what other buyers publish, and tell you whether it is worth taking as it stands. It costs you nothing, and you decide what happens next.</p>
+      </div>
+      <p class="reveal"><a class="btn" href="contact.html?topic=offer">Ask about an offer</a></p>
+    </div>
+  </section>
+
   <section class="section refer-band" id="refer">
     <div class="wrap refer-inner">
       <div class="reveal">
@@ -614,7 +625,8 @@ inlineScript: |
       </div>
       <div class="reveal">
         <p class="refer-amount">$50,000 or 6%</p>
-        <p class="muted">of what the company is paid for its data, whichever is larger, once the company you introduce becomes a qualified data partner and the deal closes.</p>
+        <p class="muted">of the license fees paid to the company, whichever is larger, on each of your first five U.S. referrals, once the company you introduce becomes a qualified data partner and the deal closes. A company in Canada, the U.K. or Australia pays 6% with no minimum.</p>
+        <p class="muted">The referral program looks for larger companies than the quick check above: 50+ full-time staff, or 15+ for accounting, finance and medical firms and 10+ for law firms.</p>
         <p><a class="btn" href="refer.html">Refer a company</a></p>
         <p class="refer-terms">The data buyer&rsquo;s stated terms. Your referral is confirmed in writing before any deal moves forward. <a href="refer.html">Read the referral terms</a>.</p>
       </div>

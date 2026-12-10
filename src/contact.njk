@@ -42,17 +42,25 @@ navKey: contact
         </div>
         <p><button class="btn" type="submit">Tell us about your data</button></p>
       </form>
-      <p class="muted small-note">We use these details only to reply to your enquiry. See <a href="trust.html">How we handle your data</a>.</p>
+      <p class="muted small-note">We use these details only to reply to your inquiry. See <a href="trust.html">How we handle your data</a>.</p>
       <script>
         (function () {
           var q = new URLSearchParams(location.search);
           if (q.get('sent')) {
             document.getElementById('form-sent').hidden = false;
             /* Hide the form once it has been accepted, so nobody sends the
-               same enquiry twice or wonders whether it went through. */
+               same inquiry twice or wonders whether it went through. */
             document.querySelector('form[action$="/api/leads"]').hidden = true;
           }
           if (q.get('error')) document.getElementById('form-error').hidden = false;
+          /* Links from the home page and the referral page say why someone
+             is writing, so the message box starts with that line. */
+          var starts = {
+            offer: 'I already have an offer for our data and would like a second opinion. ',
+            referral: 'I would like to introduce a company. '
+          };
+          var box = document.querySelector('textarea[name="data"]');
+          if (box && !box.value && starts[q.get('topic')]) box.value = starts[q.get('topic')];
         })();
       </script>
         </div>
@@ -64,6 +72,7 @@ navKey: contact
             <li>If there is a fit, we make the introduction. Nothing is shared without your approval.</li>
           </ol>
           <p class="muted small-note">A first call commits you to nothing.</p>
+          <p class="small-note">Prefer email? Write to <a href="mailto:info@dataleasers.com">info@dataleasers.com</a>.</p>
         </aside>
       </div>
     </div>
