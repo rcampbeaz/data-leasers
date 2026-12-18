@@ -11,12 +11,14 @@
 //   node scripts/pin-companion.mjs --version 1.0.0-rc.11 --file ../release/widget/v1.0.0-rc.11/q-widget.js --dry-run
 //   node scripts/pin-companion.mjs --version 1.0.0-rc.11 --file … --write
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// _site is build output and is not committed: the pin lives in the Eleventy layout that produces it.
 const site = join(root, "_site");
+const template = join(root, "src/_includes/layouts/base.njk");
 const HOST = "https://q.quantumbusinesspartners.com";
 
 const args = process.argv.slice(2);
@@ -29,6 +31,8 @@ const value = (name) => {
 const pages = readdirSync(site)
   .filter((name) => name.endsWith(".html"))
   .map((name) => join(site, name));
+// One template carries the tag; every page inherits it.
+const sources = existsSync(template) ? [template] : [];
 const PIN = /widget\/v(\d+\.\d+\.\d+-rc\.\d+|v?\d+\.\d+\.\d+)\/q-widget\.js/g;
 const SRI = /integrity="(sha384-[^"]+)"/g;
 
@@ -62,9 +66,12 @@ const request = async (version, file) => {
 
 const version = value("version");
 const file = value("file");
+const outfit = value("outfit");
 
 if (flag("check") || !version) {
   console.log("pinned versions across " + pages.length + " pages: " + [...pinned].map(([v, n]) => v + " × " + n).join(", "));
+  const outfits = new Set(pages.flatMap((page) => [...readFileSync(page, "utf8").matchAll(/data-q-outfit="([^"]*)"/g)].map((m) => m[1])));
+  console.log("wardrobe outfit: " + ([...outfits].join(", ") || "none set (default Q)"));
   console.log("distinct integrity values: " + digests.size);
   if (digests.size !== 1) {
     console.error("FAIL every page must pin one version with one digest");
@@ -91,11 +98,15 @@ console.log("sri:    " + sri);
 
 const wanted = "/widget/v" + version + "/q-widget.js";
 let changed = 0;
-for (const page of pages) {
+for (const page of sources) {
   const html = readFileSync(page, "utf8");
-  const next = html
+  let next = html
     .replace(PIN, wanted)
     .replace(SRI, 'integrity="' + sri + '"');
+  // The outfit ships with the version that supports it, so it is part of the same edit.
+  if (outfit && !/data-q-outfit=/.test(next)) {
+    next = next.replace(/(<script src="https:\/\/q\.quantumbusinesspartners\.com\/widget\/[^"]+\/q-widget\.js"[^>]*?)defer/, '$1defer data-q-outfit="' + outfit + '"');
+  }
   if (next !== html) {
     changed++;
     if (flag("write")) writeFileSync(page, next);

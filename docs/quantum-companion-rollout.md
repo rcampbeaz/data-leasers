@@ -10,6 +10,7 @@ the procedure for moving it to a new release, and the reasons each step exists.
 | Pinned version | see `npm run check:companion` |
 | Host | `https://q.quantumbusinesspartners.com/widget/v<version>/q-widget.js` |
 | Pages | 33, all pinned to one version with one digest |
+| Wardrobe outfit | `data` — DataLeasers' own approved six-pose wardrobe |
 | Fallback | none — the pages are static and render without the companion if the script fails |
 
 The pin and the digest move together. An `integrity` attribute that does not match the served bytes
@@ -29,6 +30,17 @@ neither value is ever typed by hand.
 4. **The release passed its own acceptance** on the site that runs it first — for a wardrobe change,
    that means the six poses and the seasonal accessories, not just the bundle loading.
 
+## The outfit
+
+Each business dresses Q in its own approved wardrobe, selected with `data-q-outfit` on the script tag.
+The six poses live inside the widget bundle's asset tree (`outfits/<id>/`), so the attribute only
+resolves on a version that ships that outfit — setting it against an older bundle is harmless and does
+nothing at all, which is easy to mistake for working.
+
+`npm run check:companion` prints the outfit the pages request. Before rolling forward, confirm the
+target version actually contains `outfits/data/`; if it does not, the pages will keep rendering the
+default Q with no error anywhere.
+
 ## Moving the pin
 
 ```bash
@@ -38,8 +50,8 @@ npm run check:companion
 # 2. rehearse without writing anything (add --file to use a candidate build before publication)
 node scripts/pin-companion.mjs --version 1.0.0-rc.11
 
-# 3. apply across every page
-node scripts/pin-companion.mjs --version 1.0.0-rc.11 --write
+# 3. apply across every page, with this business's wardrobe
+node scripts/pin-companion.mjs --version 1.0.0-rc.11 --outfit data --write
 
 # 4. prove the result against the live host
 npm run check:companion
