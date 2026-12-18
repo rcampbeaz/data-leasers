@@ -112,5 +112,5 @@ for (const page of sources) {
     if (flag("write")) writeFileSync(page, next);
   }
 }
-console.log((flag("write") ? "repinned " : "would repin ") + changed + " of " + pages.length + " pages");
+console.log((flag("write") ? "repinned " : "would repin ") + changed + " of " + sources.length + " template(s), which generate " + pages.length + " pages");
 if (!flag("write")) console.log("re-run with --write to apply");
