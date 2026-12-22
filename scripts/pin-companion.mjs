@@ -69,6 +69,11 @@ const file = value("file");
 const outfit = value("outfit");
 
 if (flag("check") || !version) {
+  const doubled = pages.filter((page) => /\.com\/\/widget\//.test(readFileSync(page, "utf8")));
+  if (doubled.length) {
+    console.error("FAIL " + doubled.length + " built page(s) request //widget/… — the host serves no CORS headers on that path, so the script is blocked and the page still looks fine");
+    process.exit(1);
+  }
   console.log("pinned versions across " + pages.length + " pages: " + [...pinned].map(([v, n]) => v + " × " + n).join(", "));
   const outfits = new Set(pages.flatMap((page) => [...readFileSync(page, "utf8").matchAll(/data-q-outfit="([^"]*)"/g)].map((m) => m[1])));
   console.log("wardrobe outfit: " + ([...outfits].join(", ") || "none set (default Q)"));
@@ -96,7 +101,10 @@ console.log("source: " + source);
 console.log("sha256: " + sha256);
 console.log("sri:    " + sri);
 
-const wanted = "/widget/v" + version + "/q-widget.js";
+// PIN matches from `widget/` onwards, so the replacement must not start with a slash: with one, the
+// host's trailing slash and the path's leading slash met and produced `…com//widget/…`, which the
+// widget host answers without CORS headers, so the script was blocked and the page looked fine.
+const wanted = "widget/v" + version + "/q-widget.js";
 let changed = 0;
 for (const page of sources) {
   const html = readFileSync(page, "utf8");
