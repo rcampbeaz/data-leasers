@@ -9,7 +9,9 @@
     "build": "eleventy",
     "dev": "eleventy --serve",
     "clean": "rm -rf _site",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "check:companion": "node scripts/pin-companion.mjs --check",
+    "pin:companion": "node scripts/pin-companion.mjs"
   },
   "engines": {
     "node": ">=20"

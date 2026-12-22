@@ -77,6 +77,21 @@
   <a class="btn btn-ghost" href="index.html#fit">Check my fit</a>
 </div>
 <script src="site.{{ site.assetVersion }}.js" defer></script>
+
+  {#- Quantum Companion. One tag reaches every page; the version is pinned in the path and the
+      digest is pinned in the attribute, so both move together. data-q-obstacles names the regions
+      Q must never cover — on this site the contact form. -#}
+  <script src="https://q.quantumbusinesspartners.com/widget/v1.0.0-rc.14/q-widget.js" defer
+    integrity="sha384-5u5AxiL/v291G75qsHgobkrH14dpwDFVMXScRGvZJQ7dUja6iB5W4m9+3L56dmFx"
+    crossorigin="anonymous"
+    data-q-product="dataleasers"
+    data-q-outfit="data"
+    data-q-mode="public"
+    data-q-accent="#8fd8ff"
+    data-q-glow="#0d3b52"
+    data-q-obstacles="form"
+    data-q-greeting="Welcome! I'm Q, your DataLeasers guide. Your business may already hold valuable data that could generate additional revenue. I can help you explore what data you may be able to license, how the process works, and where to get started."
+    data-q-seasonal="auto"></script>
 {%- if inlineScript %}
 {{ inlineScript | safe }}
 {%- endif %}
