@@ -1,26 +1,20 @@
 # Security headers
 
-The live site returns no security headers: `Strict-Transport-Security`,
-`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`,
-`Permissions-Policy` and `X-Frame-Options` are all absent from the response.
+**Status: live at the origin (29 December 2026).**
 
-Cloudflare terminates TLS for `dataleasers.com`, so the headers belong in a
-response-header transform rule at the edge. Do not add them to `.htaccess`:
-the deploy workflow never touches that file, and an unrunnable directive there
-returns a 500 for every page if `AllowOverride` does not permit it.
-
-## Cloudflare: Transform Rules → Modify Response Header
-
-Rule name: `Security headers`
-When: custom filter, `http.host in {"dataleasers.com" "www.dataleasers.com"}`
-Then: set static, one entry per row:
+The headers for `dataleasers.com` are set in `/home/dataleasers/public_html/.htaccess`
+on the Virtualmin server, not in a Cloudflare Transform Rule or at the edge. The
+Virtualmin vhost allows `.htaccess` overrides and `mod_headers` is available. The
+deploy workflow's rsync excludes `.htaccess` from `--delete`, so the file is kept
+across normal site deploys. If the origin is ever rebuilt, recreate it with the
+block below.
 
 | Header | Value |
 | --- | --- |
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
-| `Permissions-Policy` | `geolocation=(), microphone=(), camera=(), payment=()` |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=()` |
 | `X-Frame-Options` | `SAMEORIGIN` |
 | `Content-Security-Policy` | see below |
 
@@ -29,25 +23,25 @@ HTTPS-only; removing it afterwards takes months.
 
 ## Content Security Policy
 
-Ship it as `Content-Security-Policy-Report-Only` first, watch the console for a
-week, then rename the header to `Content-Security-Policy`.
-
 ```
 default-src 'self';
-img-src 'self' data:;
+script-src 'self' 'unsafe-inline' https://q.quantumbusinesspartners.com https://www.googletagmanager.com https://plausible.io https://static.cloudflareinsights.com;
 style-src 'self' 'unsafe-inline';
-script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com;
-connect-src 'self' https://cloudflareinsights.com;
+img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com;
+font-src 'self' data:;
+connect-src 'self' https://app.dataleasers.com https://q.quantumbusinesspartners.com https://*.google-analytics.com https://*.analytics.google.com https://plausible.io https://cloudflareinsights.com;
 frame-ancestors 'self';
 base-uri 'self';
 form-action 'self' https://app.dataleasers.com
 ```
 
-`'unsafe-inline'` is required because the fit quiz (`index.html`) and the
-contact form (`contact.html`) both use inline `<script>`. Removing it means
-moving those scripts into `assets/` and adding a hash or nonce per page. The
-`form-action` entry is required because the contact form posts to
-`app.dataleasers.com`.
+- `'unsafe-inline'` is required because the fit quiz (`index.html`) and the
+  contact form (`contact.html`) both use inline `<script>`.
+- `form-action` must include `https://app.dataleasers.com` because the contact
+  form posts to `https://app.dataleasers.com/api/leads`.
+- `q.quantumbusinesspartners.com`, the analytics hosts and Cloudflare Insights are
+  allowed so the companion widget and the optional providers in
+  `src/_data/analytics.js` keep working when they are switched on.
 
 ## Verify
 
@@ -57,23 +51,5 @@ curl -sI https://dataleasers.com/ \
 curl -sI https://dataleasers.com/assets/site.css | grep -i x-content-type
 ```
 
-Both should list every header. A `Content-Security-Policy-Report-Only` value is
-expected until the policy is enforced.
-
-## Apache alternative
-
-If the headers must be set on the origin instead, the Virtualmin server needs
-`mod_headers` enabled and `AllowOverride FileInfo` on the document root, then:
-
-```apache
-<IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
-  Header always set X-Frame-Options "SAMEORIGIN"
-</IfModule>
-```
-
-Test one page with `curl -sI` before trusting it across the site, and remove the
-block immediately if Apache returns 500.
+Every header should be listed. If Apache returns 500 after an edit, remove the
+offending line in `.htaccess` immediately.
